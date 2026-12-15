@@ -34,8 +34,9 @@ htmlcov/
 *.swp
 *.swo
 *~
-core
-core.*
+/core
+/core.*
+core.[0-9]*
 *.core
 *.dmp
 *.crash
