@@ -1,0 +1,40 @@
+# Maintainer: Nebula
+# Build from a checkout of this repository:
+#   tar -czf nebula-1.0.0.tar.gz --exclude=build --exclude=build-release --exclude=.git \
+#       --transform 's,^software,nebula-1.0.0,' -C .. software
+#   cd packaging && makepkg -si
+# Replace `source` with the published repository URL when one exists.
+
+pkgname=nebula
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Linux recording and streaming for gaming and VR with PipeWire, NVENC and Qt 6"
+arch=('x86_64')
+url="https://example.invalid/nebula"
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'ffmpeg' 'pipewire' 'xdg-desktop-portal')
+makedepends=('cmake' 'ninja' 'pkgconf' 'qt6-tools')
+optdepends=(
+    'xdg-desktop-portal-kde: screen capture on KDE Plasma'
+    'xdg-desktop-portal-gnome: screen capture on GNOME'
+    'nvidia-utils: NVENC encoding and GPU monitoring'
+    'kglobalaccel: global overlay and recording hotkeys on KDE'
+    'layer-shell-qt: overlay above fullscreen windows on KDE Wayland'
+    'kscreen: KDE primary display and monitor list'
+    'libsecret: system keyring for stream keys'
+)
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -S "$srcdir/$pkgname-$pkgver" -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=None \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DNEBULA_BUILD_TESTS=OFF \
+        -DNEBULA_INSTALL_LOCAL=OFF
+    cmake --build build
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nebula
+GenericName=Recording and Streaming
+Comment=Record and stream your desktop, games and VR mirror with NVENC
+Exec=nebula
+Icon=nebula
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+Keywords=record;stream;capture;obs;nvenc;vr;
+StartupWMClass=nebula

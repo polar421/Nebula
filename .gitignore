@@ -1,0 +1,86 @@
+# Build output and generated files
+/build/
+/build-*/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Testing/
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.exe
+*.bin
+/nebula
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs, crash dumps, and temporary files
+*.log
+*.log.*
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+core
+core.*
+*.core
+*.dmp
+*.crash
+*.bak
+*.invalid
+
+# Recordings and media produced by Nebula
+recordings/
+Videos/
+*.mkv
+*.mp4
+*.flv
+*.m4a
+*.aac
+*.opus
+*.wav
+*.nebula.json
+*.jsonl
+
+# Local configuration and machine-specific data
+.env
+.env.*
+.agents/
+.freebuff/
+.cloud-attachments/
+.cache/
+.local/
+.config/
+.state/
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+*.token
+*credentials*
+*secret*
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
