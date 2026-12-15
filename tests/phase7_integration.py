@@ -214,7 +214,7 @@ def main():
         check(not any(p["name"] == "Legacy Evil" for p in client.ok("list_profiles")["profiles"]),
               "unsafe legacy profile import is rejected")
         legacy_good = json.loads(json.dumps(exp["settings"]))
-        legacy_good["recordings_dir"] = "/run/media/polar/nebula-test-videos"
+        legacy_good["recordings_dir"] = "/run/media/user/nebula-test-videos"
         legacy_good["stream"]["server_url"] = f"rtmp://example.invalid/live/{url_secret}"
         legacy_ok = client.ok("import_profile", {"profile": legacy_good, "name": "Legacy Safe Media", "confirm": True})
         check(url_secret not in json.dumps(client.ok("get_profile", {"id": legacy_ok["imported_id"]})),

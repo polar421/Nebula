@@ -175,7 +175,7 @@ private slots:
         // targets; system folders, traversal and other roots are rejected.
         QVERIFY(isSafeProfileRecordingsDir(QString()));
         QVERIFY(isSafeProfileRecordingsDir(QDir::homePath() + QStringLiteral("/Videos/Nebula")));
-        QVERIFY(isSafeProfileRecordingsDir(QStringLiteral("/run/media/polar/disk/Videos")));
+        QVERIFY(isSafeProfileRecordingsDir(QStringLiteral("/run/media/user/disk/Videos")));
         QVERIFY(isSafeProfileRecordingsDir(QStringLiteral("/tmp/nebula-test/videos")));
         QVERIFY(!isSafeProfileRecordingsDir(QStringLiteral("/etc/nebula")));
         QVERIFY(!isSafeProfileRecordingsDir(QStringLiteral("/usr/local/videos")));
