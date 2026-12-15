@@ -521,7 +521,7 @@ def phase_controlled_and_config(binary):
         # Default installation config is controlled, with an explicit full opt-in.
         repo = os.path.dirname(HERE)
         install = open(os.path.join(repo, "packaging", "install-mcp-config.sh"), encoding="utf-8").read()
-        sample = open(os.path.join(repo, ".agents", "mcp.json"), encoding="utf-8").read()
+        sample = open(os.path.join(repo, "packaging", "mcp-config.example.json"), encoding="utf-8").read()
         check('"--permissions", "controlled"' in sample and '"permissions", "full"' not in sample,
               "example MCP config defaults to controlled permissions")
         check("permissions=\"${NEBULA_MCP_PERMISSIONS:-controlled}\"" in install,

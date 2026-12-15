@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nebula": {
+      "command": "/usr/local/bin/nebula",
+      "args": ["mcp", "--permissions", "controlled"],
+      "env": {
+        "QT_QPA_PLATFORM": "offscreen"
+      }
+    }
+  }
+}

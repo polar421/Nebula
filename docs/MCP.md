@@ -92,13 +92,14 @@ configuration, or end the process). The server also exits when its stdin closes.
 ## Freebuff configuration
 
 Freebuff reads project MCP servers from `.agents/mcp.json` and user-wide servers
-from `~/.agents/mcp.json`. This repository contains a working project entry:
+from `~/.agents/mcp.json`. This repository contains an example entry in
+[`packaging/mcp-config.example.json`](../packaging/mcp-config.example.json):
 
 ```json
 {
   "mcpServers": {
     "nebula": {
-      "command": "~/.local/bin/nebula",
+      "command": "/usr/local/bin/nebula",
       "args": ["mcp", "--permissions", "controlled"],
       "env": {
         "QT_QPA_PLATFORM": "offscreen"
@@ -108,8 +109,10 @@ from `~/.agents/mcp.json`. This repository contains a working project entry:
 }
 ```
 
-Use an absolute path for `command`. Freebuff launched from the desktop menu may not
-have `~/.local/bin` in `PATH`. Change the path if Nebula is installed elsewhere.
+Use an absolute path for `command` (for example `~/.local/bin/nebula` expanded to
+your home directory, or the path where you installed Nebula). Freebuff launched from
+the desktop menu may not have `~/.local/bin` in `PATH`. Change the path if Nebula is
+installed elsewhere.
 
 For every project on the machine, copy the same object into
 `~/.agents/mcp.json`, or merge it safely with:
